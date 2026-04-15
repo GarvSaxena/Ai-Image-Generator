@@ -1,0 +1,396 @@
+/* ===========================
+   AI Image Generator - style.css
+   Updated with loading state
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg:         #0d0d14;
+  --surface:    #16161f;
+  --surface2:   #1e1e2c;
+  --border:     #2e2e40;
+  --border2:    #3a3a52;
+  --text:       #e8e8f5;
+  --text2:      #8888a8;
+  --text3:      #4a4a68;
+  --accent:     #a78bfa;
+  --accent2:    #7c3aed;
+  --accent-dim: rgba(167, 139, 250, 0.12);
+  --accent-glow:rgba(167, 139, 250, 0.25);
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --font:       'Segoe UI', system-ui, sans-serif;
+}
+
+/* Light theme */
+body.light-theme {
+  --bg:         #f5f4ff;
+  --surface:    #ffffff;
+  --surface2:   #f0effe;
+  --border:     #e0ddf8;
+  --border2:    #c8c4f0;
+  --text:       #1a1830;
+  --text2:      #5a5580;
+  --text3:      #a09cc0;
+  --accent:     #7c3aed;
+  --accent2:    #5b21b6;
+  --accent-dim: rgba(124, 58, 237, 0.1);
+  --accent-glow:rgba(124, 58, 237, 0.2);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── Container ── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0 28px;
+}
+
+.logo-wrapper {
+  width: 42px;
+  height: 42px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-glow);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.theme {
+  width: 38px;
+  height: 38px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 15px;
+}
+.theme:hover {
+  background: var(--surface2);
+  color: var(--accent);
+  border-color: var(--accent-glow);
+}
+
+/* ── Form ── */
+.promtform {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Prompt textarea container ── */
+.promptcontainer {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.promptcontainer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+#promptinput {
+  width: 100%;
+  min-height: 130px;
+  padding: 16px 56px 16px 16px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  resize: none;
+  line-height: 1.6;
+}
+#promptinput::placeholder {
+  color: var(--text3);
+}
+
+/* Dice / random prompt button */
+.promtbtn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+.promtbtn:hover {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent-glow);
+  transform: rotate(20deg);
+}
+
+/* ── Controls row ── */
+.promptaction {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.selectwrapper {
+  flex: 1;
+  min-width: 150px;
+}
+
+select {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236868a0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+select:focus {
+  border-color: var(--accent);
+}
+select option {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+/* Generate button */
+.generatebtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.promptaction .generatebtn:disabled {
+    opacity : 0.6;
+    pointer-events: none;  /* means the element will not respond to mouse or touch interactions.*/
+}
+
+.generatebtn:hover {
+  background: var(--accent2);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+.generatebtn:active {
+  transform: translateY(0);
+}
+.generatebtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── Gallery Grid ── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+
+/* ── Image Card ── */
+.img-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.img-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ── Result image ── */
+.result-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s;
+}
+
+/* ── Image overlay with download button ── */
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 12px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.img-card:hover .image-overlay {
+  opacity: 1;
+}
+
+.img-download-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.img-download-btn:hover {
+  background: rgba(167, 139, 250, 0.5);
+}
+
+/* ════════════════════════════════════
+   LOADING STATE
+   When .img-card has class "loading",
+   the spinner + shimmer appear instead
+   of the image.
+════════════════════════════════════ */
+
+/* 1. Shimmer background — covers the card while loading */
+.img-card.loading {
+  background: var(--surface2);
+}
+
+/* 2. Shimmer sweep animation */
+.img-card.loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 139, 250, 0.08) 40%,
+    rgba(167, 139, 250, 0.18) 50%,
+    rgba(167, 139, 250, 0.08) 60%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* 3. Spinner — centered on top of shimmer */
+.img-card.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(167, 139, 250, 0.25);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+  z-index: 2;
+}
+
+/* 4. Hide the image itself while loading */
+.img-card.loading .result-img {
+  opacity: 0;
+}
+
+/* 5. Hide overlay while loading */
+.img-card.loading .image-overlay {
+  display: none;
+}
+
+/* ── Keyframes ── */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .promptaction {
+    flex-direction: column;
+  }
+  .selectwrapper {
+    width: 100%;
+  }
+  .generatebtn {
+    width: 100%;
+    justify-content: center;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.main-content .gallery-grid:has(.img-card){
+    margin-top: 30px;
+}

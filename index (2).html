@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Importing awesome fonts for icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-wrapper">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <button class="theme-toggle" type="button">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </header>
+
+        <div class="main-content">
+            <form action="#" class="promtform">
+                <div class="promptcontainer">
+                    <textarea 
+                        id="promptinput" 
+                        placeholder="Describe your imagination here..." 
+                        required 
+                        autofocus>
+                    </textarea>
+
+                    <button type="button" class="promtbtn">
+                        <i class="fa-solid fa-dice"></i>
+                    </button>
+                </div>
+
+                <div class="promptaction">
+                    <div class="selectwrapper">
+                        <select class="modelselect" required>
+                            <option value="" selected disabled>Select Model</option>
+                            <option value="black-forest-labs/FLUX.1-dev">FLUX.1-dev</option>
+                            <option value="runwayml/stable-diffusion-v1-5">Stable Diffusion v1.5</option>
+                        </select>
+                    </div>
+
+                    <div class="selectwrapper">
+                        <select class="imagecount" required>
+                            <option value="" selected disabled>Number of Images</option>
+                            <option value="1">1 image</option>
+                            <option value="2">2 images</option>
+                            <option value="3">3 images</option>
+                            <option value="4">4 images</option>
+                        </select>
+                    </div>
+
+                    <div class="selectwrapper">
+                        <select class="aspectratio" required>
+                            <option value="" selected disabled>Aspect Ratio</option>
+                            <option value="1/1">Square</option>
+                            <option value="16/9">Landscape (16:9)</option>
+                            <option value="9/16">Portrait (9:16)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="generatebtn">
+                        <i class="fa-solid fa-wand-sparkles"></i>
+                        Generate
+                    </button>
+                </div>
+
+                <div class="gallery-grid"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
